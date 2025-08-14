@@ -1,0 +1,120 @@
+@import '../base/variables';
+
+// Footer Navigation
+.footer-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: $spacing-md;
+  margin: $spacing-xxl 0 0;
+  padding-top: $spacing-xl;
+  border-top: 1px solid $border-light;
+
+  .prev-nav {
+    margin-right: auto;
+  }
+
+  .next-nav {
+    margin-left: auto;
+  }
+}
+
+.nextprev {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  padding: 20px $spacing-lg;
+  border-radius: $border-radius-xl;
+  border: 1px solid $border-medium;
+  background: rgba(255, 255, 255, 0.03);
+  text-decoration: none;
+  transition: all $transition-base;
+  max-width: 320px;
+  position: relative;
+  overflow: hidden;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(24, 144, 255, 0.4);
+    text-decoration: none;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(24, 144, 255, 0.2);
+  }
+}
+
+.np-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: $border-radius-lg;
+  background: rgba(24, 144, 255, 0.1);
+  border: 1px solid rgba(24, 144, 255, 0.2);
+  transition: all $transition-base;
+  position: relative;
+  z-index: 1;
+
+  svg {
+    color: $text-link;
+    transition: all $transition-base;
+  }
+}
+
+.nextprev:hover .np-arrow {
+  background: rgba(24, 144, 255, 0.2);
+  border-color: rgba(24, 144, 255, 0.4);
+  transform: scale(1.05);
+
+  svg {
+    transform: scale(1.1);
+  }
+}
+
+.prev-arrow svg {
+  transform: translateX(-1px);
+}
+
+.next-arrow svg {
+  transform: translateX(1px);
+}
+
+.nextprev:hover .prev-arrow svg {
+  transform: translateX(-2px) scale(1.1);
+}
+
+.nextprev:hover .next-arrow svg {
+  transform: translateX(2px) scale(1.1);
+}
+
+.np-content {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+  position: relative;
+  z-index: 1;
+}
+
+.np-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: $text-muted;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.np-title {
+  font-weight: 500;
+  color: $text-primary;
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.nextprev:hover {
+  .np-title {
+    color: rgba(255, 255, 255, 1);
+  }
+
+  .np-label {
+    color: rgba(255, 255, 255, 0.8);
+  }
+}

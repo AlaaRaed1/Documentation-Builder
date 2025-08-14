@@ -1,0 +1,33 @@
+@import '../base/variables';
+
+// Responsive breakpoints
+$breakpoint-sm: 768px;
+$breakpoint-md: 800px;
+$breakpoint-lg: 1100px;
+$breakpoint-xl: 1200px;
+
+// Responsive styles
+@media (max-width: $breakpoint-lg) {
+  .content-wrap {
+    grid-template-columns: $col-sidebar 1fr 0;
+  }
+
+  aside.toc {
+    display: none;
+  }
+}
+
+@media (max-width: $breakpoint-md) {
+  .content-wrap {
+    grid-template-columns: 1fr;
+  }
+
+  nav.sidebar {
+    display: none;
+  }
+
+  .author-mode {
+    padding: $spacing-md;
+    height: auto;
+  }
+}

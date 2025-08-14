@@ -2,7 +2,7 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { ConfigProvider, theme } from 'antd'
 import 'antd/dist/reset.css'
-import './assets/styles.css'
+import './styles/main.scss'
 import App from './App'
 
 const customTheme = {
@@ -10,6 +10,9 @@ const customTheme = {
   token: {
     colorPrimary: '#1890ff',
     borderRadius: 8,
+    colorBgContainer: '#0d1117',
+    colorBgLayout: '#0d1117',
+    colorBgElevated: '#0d1117',
   },
 }
 

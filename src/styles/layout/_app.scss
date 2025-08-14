@@ -1,0 +1,34 @@
+@import '../base/variables';
+
+.app {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100vh;
+}
+
+.content-wrap {
+  &:not(.author-mode) {
+    display: grid;
+    grid-template-columns: $col-sidebar 1fr $col-toc;
+    height: calc(100vh - 64px);
+    overflow: hidden;
+    width: 100vw;
+  }
+}
+
+// Author mode layout
+.author-mode {
+  padding: $spacing-lg;
+  height: calc(100vh - 64px);
+  overflow: hidden;
+  background: $bg-primary;
+}
+
+// Empty State
+.empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  padding: 40px 20px;
+}

@@ -1,0 +1,61 @@
+@import 'variables';
+
+// Support for native dark mode preference
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+  }
+}
+
+// Global box-sizing
+* {
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+}
+
+// HTML and Body
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  font: $font-size-base/$line-height-base $font-family-base;
+  font-weight: $font-weight-base;
+  letter-spacing: -0.01em;
+  overflow-x: hidden;
+  background: $bg-primary;
+  color: $text-primary;
+}
+
+// Modern Scrollbar Styling
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: $border-radius-sm;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: rgba(24, 144, 255, 0.4);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}

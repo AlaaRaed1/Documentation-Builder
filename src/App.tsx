@@ -203,29 +203,17 @@ export default function App() {
       <Header className='app-header'>
         <div className='header-content'>
           <div className='header-left'>
-            <Space size='middle' align='center'>
-              <FileTextOutlined style={{ fontSize: '24px', color: '#1890ff' }} />
-              <Flex justify='start' vertical>
-                <Title level={4} style={{ margin: 0, color: '#fff' }}>
-                  Docs POC
-                </Title>
-                <Text style={{ fontSize: '12px', color: '#8c8c8c' }}>Documentation Platform</Text>
-              </Flex>
-            </Space>
-          </div>
-
-          <div className='header-center'>
-            {hasPages && (
-              <Breadcrumb>
-                <Breadcrumb.Item>Documentation</Breadcrumb.Item>
-                {current && pages[current] && <Breadcrumb.Item>{pages[current].title}</Breadcrumb.Item>}
-              </Breadcrumb>
-            )}
+            <Flex gap={16} align='center'>
+              <FileTextOutlined style={{ fontSize: '24px', height: '24px', color: '#1890ff' }} />
+              <Title level={4} style={{ margin: 0, color: 'rgba(255, 255, 255, 0.9)' }}>
+                Documentation Builder
+              </Title>
+            </Flex>
           </div>
 
           <div className='header-right'>
             <Space size='middle' align='center'>
-              <span style={{ color: '#8c8c8c', fontSize: '14px' }}>Mode:</span>
+              <span style={{ color: 'rgba(255, 255, 255, 0.6)', fontSize: '14px' }}>Mode:</span>
               <Switch
                 checked={mode === 'author'}
                 onChange={(checked) => setMode(checked ? 'author' : 'viewer')}
@@ -233,7 +221,7 @@ export default function App() {
                 unCheckedChildren={<EyeOutlined />}
                 style={{ backgroundColor: mode === 'author' ? '#1890ff' : undefined }}
               />
-              <span style={{ color: '#fff', fontSize: '14px', minWidth: '60px' }}>{mode === 'author' ? 'Author' : 'Viewer'}</span>
+              <span style={{ color: 'rgba(255, 255, 255, 0.9)', fontSize: '14px', minWidth: '60px' }}>{mode === 'author' ? 'Author' : 'Viewer'}</span>
             </Space>
           </div>
         </div>

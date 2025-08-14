@@ -1,0 +1,62 @@
+@import '../base/variables';
+
+nav.sidebar {
+  background: $bg-primary;
+  border-right: 1px solid $border-light;
+  overflow: auto;
+  padding: 0;
+  width: $col-sidebar;
+}
+
+.sidebar {
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: $spacing-sm 0;
+  }
+
+  li {
+    margin: 0;
+  }
+
+  .section {
+    font-size: 13px;
+    font-weight: 600;
+    color: $text-secondary;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: $spacing-md 20px $spacing-sm;
+    margin: 12px 0 0;
+  }
+
+  .section:first-child {
+    margin-top: 0;
+  }
+
+  a.item {
+    display: block;
+    padding: $spacing-sm 20px $spacing-sm 32px;
+    text-decoration: none;
+    font-size: 14px;
+    color: $text-secondary;
+    transition: all $transition-fast;
+    border-radius: 0;
+    position: relative;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: $text-primary;
+      text-decoration: none;
+    }
+
+    &.active {
+      background: rgba(24, 144, 255, 0.1);
+      color: $text-link;
+      border-right: 2px solid $border-accent;
+
+      &:hover {
+        background: rgba(24, 144, 255, 0.15);
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+@import '../base/variables';
+
+// TOC
+aside.toc {
+  background: $bg-primary;
+  border-left: 1px solid $border-light;
+  overflow: auto;
+  padding: $spacing-lg 20px;
+}
+
+.toc {
+  h4 {
+    font-size: 13px;
+    margin: 0 0 $spacing-md;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+    color: $text-secondary;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    margin: 0;
+  }
+
+  a {
+    font-size: 13px;
+    text-decoration: none;
+    padding: 6px 0;
+    display: block;
+    color: $text-muted;
+    transition: color $transition-fast;
+    border-left: 2px solid transparent;
+    padding-left: 12px;
+    margin-left: -12px;
+
+    &:hover {
+      color: $text-primary;
+      text-decoration: none;
+    }
+
+    &.active {
+      color: $text-link;
+      border-left-color: $border-accent;
+    }
+  }
+}

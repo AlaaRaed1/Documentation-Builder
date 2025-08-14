@@ -5,7 +5,6 @@ import type { Page, Section } from '../lib/types'
 import { slugify } from '../lib/utils'
 import ContentView from './ContentView'
 import SectionSelector from './SectionSelector'
-import './Author.css'
 
 const { TextArea } = Input
 
