@@ -1,0 +1,122 @@
+/* Author Component Styles */
+.author {
+    height: 100%;
+    display: flex;
+    gap: 24px;
+}
+
+.author-editor {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.author-preview {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.author-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.author-form-row {
+    display: flex;
+    gap: 16px;
+}
+
+.author-form-row>div {
+    flex: 1;
+}
+
+.author-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.author-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.author-textarea {
+    flex: 1;
+    min-height: 400px;
+    font-family: 'Monaco', 'Cascadia Code', 'Roboto Mono', 'Consolas', 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 1.5;
+    resize: none;
+}
+
+.author-save-button {
+    margin-bottom: 16px;
+}
+
+.author-preview-content {
+    flex: 1;
+    overflow: auto;
+    padding: 20px;
+    border: 1px solid;
+    border-radius: 8px;
+}
+
+.author-preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid;
+}
+
+.author-preview-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.author-format-badge {
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: rgba(24, 144, 255, 0.1);
+    color: #1890ff;
+    border: 1px solid rgba(24, 144, 255, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .author {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .author-editor,
+    .author-preview {
+        height: auto;
+        min-height: 500px;
+    }
+
+    .author-textarea {
+        min-height: 300px;
+    }
+}
+
+@media (max-width: 768px) {
+    .author-form-row {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .author-textarea {
+        min-height: 250px;
+    }
+}
