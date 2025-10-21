@@ -1,0 +1,88 @@
+.drag-drop-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+
+  .drag-over {
+    border-color: #1890ff !important;
+    box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2) !important;
+  }
+
+  .disabled {
+    opacity: 0.6;
+    pointer-events: none;
+  }
+}
+
+.drop-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(24, 144, 255, 0.1);
+  border: 2px dashed #1890ff;
+  border-radius: 6px;
+  animation: dropPulse 1.5s ease-in-out infinite;
+
+  .drop-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: #1890ff;
+    font-size: 16px;
+    font-weight: 500;
+  }
+}
+
+.cursor-indicator {
+  position: fixed;
+  width: 2px;
+  height: 20px;
+  background-color: #1890ff;
+  z-index: 1000;
+  pointer-events: none;
+  animation: cursorBlink 1s ease-in-out infinite;
+}
+
+@keyframes dropPulse {
+  0%,
+  100% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes cursorBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+// Enhance textarea styles for drag & drop
+.author-textarea {
+  &.drag-over {
+    border-color: #1890ff !important;
+    box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2) !important;
+    transition: all 0.2s ease-in-out;
+  }
+
+  &.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}

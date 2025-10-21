@@ -1,15 +1,42 @@
+/**
+ * @fileoverview Content rendering utilities for converting AsciiDoc and Markdown to HTML
+ *
+ * This module provides functions to convert AsciiDoc and Markdown content to HTML,
+ * with fallback rendering capabilities and HTML sanitization for security.
+ *
+ * @module renderers
+ */
+
 import Asciidoctor from 'asciidoctor'
 import { marked } from 'marked'
 import DOMPurify from 'dompurify'
 
+/** Asciidoctor instance for converting AsciiDoc to HTML */
 const adoc = Asciidoctor() as any
 
+/**
+ * Naive AsciiDoc to HTML converter that handles basic syntax
+ *
+ * This is a fallback renderer that converts simple AsciiDoc syntax to HTML
+ * when the main Asciidoctor library fails. It handles:
+ * - Headers (h1-h4)
+ * - Code blocks (delimited by ----)
+ * - Paragraphs
+ *
+ * @param src - The AsciiDoc source text to convert
+ * @returns HTML string representation of the AsciiDoc content
+ *
+ * @example
+ * ```typescript
+ * const html = naiveAsciiDocToHtml('= Title\n\nSome content')
+ * // Returns: '<h1>Title</h1><p>Some content</p>'
+ * ```
+ */
 function naiveAsciiDocToHtml(src: string): string {
   if (!src) return ''
   const lines = src.split(/\r?\n/)
   let out = ''
   let inCode = false
-  let codeLang = ''
 
   for (const ln of lines) {
     if (/^----\s*$/.test(ln)) {
@@ -19,11 +46,6 @@ function naiveAsciiDocToHtml(src: string): string {
       } else {
         out += '</code></pre>'
       }
-      continue
-    }
-
-    if (/^\[source,(\w+)\]/.test(ln)) {
-      codeLang = ln.match(/^\[source,(\w+)\]/)?.[1] || ''
       continue
     }
 
@@ -42,6 +64,21 @@ function naiveAsciiDocToHtml(src: string): string {
   return out
 }
 
+/**
+ * Converts AsciiDoc content to HTML using the Asciidoctor library
+ *
+ * This function attempts to convert AsciiDoc using the full Asciidoctor library
+ * with syntax highlighting and proper formatting. If the conversion fails,
+ * it falls back to the naive renderer.
+ *
+ * @param src - The AsciiDoc source text to convert
+ * @returns HTML string with proper AsciiDoc formatting and syntax highlighting
+ *
+ * @example
+ * ```typescript
+ * const html = renderAsciiDoc('= Document Title\n\n== Section\n\nContent here')
+ * ```
+ */
 export function renderAsciiDoc(src: string): string {
   try {
     return adoc.convert(src || '', {
@@ -63,6 +100,20 @@ export function renderAsciiDoc(src: string): string {
   }
 }
 
+/**
+ * Converts Markdown content to HTML using the marked library
+ *
+ * This function converts Markdown syntax to HTML with GitHub Flavored Markdown (GFM)
+ * support and automatic line breaks.
+ *
+ * @param src - The Markdown source text to convert
+ * @returns HTML string representation of the Markdown content
+ *
+ * @example
+ * ```typescript
+ * const html = renderMarkdown('# Title\n\n**Bold text** and *italic text*')
+ * ```
+ */
 export function renderMarkdown(src: string): string {
   return marked.parse(src || '', {
     gfm: true,
@@ -70,6 +121,22 @@ export function renderMarkdown(src: string): string {
   }) as string
 }
 
+/**
+ * Sanitizes HTML content to prevent XSS attacks
+ *
+ * This function removes potentially dangerous HTML tags and attributes
+ * while preserving safe content formatting. It uses DOMPurify for
+ * comprehensive sanitization.
+ *
+ * @param html - The HTML string to sanitize
+ * @returns Sanitized HTML string safe for rendering in the browser
+ *
+ * @example
+ * ```typescript
+ * const safeHtml = sanitize('<p>Safe content</p><script>alert("xss")</script>')
+ * // Returns: '<p>Safe content</p>' (script tag removed)
+ * ```
+ */
 export function sanitize(html: string): string {
   try {
     return DOMPurify.sanitize(html, {

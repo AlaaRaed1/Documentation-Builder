@@ -105,6 +105,84 @@
     color: $text-secondary;
   }
 
+  // Image Styles
+  img {
+    max-width: 100%;
+    height: auto;
+    border-radius: $border-radius-md;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    margin: $spacing-md 0;
+    display: block;
+
+    // Inline images (smaller, no margin)
+    &[width*='32'],
+    &[width*='16'],
+    &[width*='24'] {
+      display: inline-block;
+      margin: 0 4px;
+      vertical-align: middle;
+      box-shadow: none;
+    }
+  }
+
+  // Image positioning classes
+  .left {
+    float: left;
+    margin-right: $spacing-lg;
+    margin-bottom: $spacing-sm;
+  }
+
+  .right {
+    float: right;
+    margin-left: $spacing-lg;
+    margin-bottom: $spacing-sm;
+  }
+
+  .center {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+  }
+
+  // Custom image classes
+  .image-with-border {
+    img {
+      border: 2px solid $border-accent;
+      padding: 8px;
+      background: rgba(255, 255, 255, 0.02);
+    }
+  }
+
+  .image-with-caption {
+    text-align: center;
+    margin: $spacing-lg 0;
+
+    img {
+      margin-bottom: $spacing-sm;
+    }
+
+    em {
+      display: block;
+      font-style: italic;
+      color: $text-secondary;
+      font-size: 14px;
+      margin-top: $spacing-sm;
+    }
+  }
+
+  .image-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: $spacing-md;
+    margin: $spacing-lg 0;
+
+    img {
+      margin: 0;
+      width: 100%;
+    }
+  }
+
   table {
     width: 100%;
     border-collapse: collapse;

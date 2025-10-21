@@ -1,10 +1,11 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, useRef } from 'react'
 import { Input, Select, Button } from 'antd'
 import { SaveOutlined } from '@ant-design/icons'
 import type { Page, Section } from '../lib/types'
 import { slugify } from '../lib/utils'
 import ContentView from './ContentView'
 import SectionSelector from './SectionSelector'
+import DragDropImageUpload from './DragDropImageUpload'
 
 const { TextArea } = Input
 
@@ -21,6 +22,7 @@ export default function Author({ savePage, sections, onCreateSection }: AuthorPr
   const [content, setContent] = useState('= New Page\n\nWrite AsciiDoc here...')
   const [sectionId, setSectionId] = useState(() => (sections.length > 0 ? sections[0].id : ''))
   const [isSaving, setIsSaving] = useState(false)
+  const textAreaRef = useRef<any>(null)
 
   useEffect(() => {
     setSlug(slugify(title))
@@ -43,6 +45,29 @@ export default function Author({ savePage, sections, onCreateSection }: AuthorPr
     if (newFormat === 'adoc' && content.startsWith('# ')) {
       setContent('= ' + title + '\n\nWrite AsciiDoc here...')
     }
+  }
+
+  const handleImageUploaded = (url: string, position: number) => {
+    // Insert image markdown/asciidoc at the specified position
+    const imageMarkup = format === 'adoc' ? `image::${url}[]\n\n` : `![Image](${url})\n\n`
+
+    const before = content.substring(0, position)
+    const after = content.substring(position)
+    const newContent = before + imageMarkup + after
+
+    setContent(newContent)
+
+    // Focus the textarea and set cursor position after the inserted image
+    setTimeout(() => {
+      if (textAreaRef.current && textAreaRef.current.resizableTextArea) {
+        const textarea = textAreaRef.current.resizableTextArea.textArea
+        if (textarea) {
+          textarea.focus()
+          const newCursorPosition = position + imageMarkup.length
+          textarea.setSelectionRange(newCursorPosition, newCursorPosition)
+        }
+      }
+    }, 100)
   }
 
   const handleSave = async () => {
@@ -102,12 +127,15 @@ export default function Author({ savePage, sections, onCreateSection }: AuthorPr
 
         <div className='author-form-group' style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
           <label className='author-label'>Content</label>
-          <TextArea
-            value={content}
-            onChange={(e) => setContent(e.target.value)}
-            placeholder={format === 'adoc' ? 'Write AsciiDoc content here...' : 'Write Markdown content here...'}
-            className='author-textarea'
-          />
+          <DragDropImageUpload onImageUploaded={handleImageUploaded} content={content} disabled={isSaving}>
+            <TextArea
+              ref={textAreaRef}
+              value={content}
+              onChange={(e) => setContent(e.target.value)}
+              placeholder={format === 'adoc' ? 'Write AsciiDoc content here...' : 'Write Markdown content here...'}
+              className='author-textarea'
+            />
+          </DragDropImageUpload>
         </div>
       </div>
 
